@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Safwa | Marketing & Design Agency</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#0B0F17',
+              card: '#131A26',
+              border: '#1E293B',
+              gold: '#D4AF37',
+              goldHover: '#B89528',
+              accent: '#38BDF8',
+              muted: '#94A3B8'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0B0F17; }
+    ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+
+    .gold-glow { box-shadow: 0 0 35px -5px rgba(212, 175, 55, 0.25); }
+    .text-gradient-gold {
+      background: linear-gradient(135deg, #FFF5D1 0%, #D4AF37 50%, #AA7C11 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-card {
+      background: rgba(19, 26, 38, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Directional Styling */
+    body[dir="rtl"] { font-family: 'Cairo', 'Inter', sans-serif; text-align: right; }
+    body[dir="ltr"] { font-family: 'Inter', sans-serif; text-align: left; }
+    [dir="rtl"] * { letter-spacing: 0 !important; }
+    [dir="rtl"] .lucide-arrow-right { transform: scaleX(-1); }
+  </style>
+</head>
+<body class="bg-brand-dark text-slate-100 antialiased selection:bg-brand-gold selection:text-black" dir="rtl">
+
+  <!-- ================= HEADER & NAVIGATION ================= -->
+  <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 glass-card border-b border-white/5" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-brand-gold to-amber-700 flex items-center justify-center font-serif font-bold text-slate-950 text-xl shadow-lg transition-transform group-hover:scale-105">
+          S
+        </div>
+        <div>
+          <span class="font-serif text-xl font-bold tracking-tight text-white block leading-none">SAFWA</span>
+          <span class="text-[10px] tracking-widest text-brand-gold font-semibold uppercase block mt-1" data-i18n="logoSub">Marketing & Design</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#services" class="hover:text-brand-gold transition-colors" data-i18n="navServices">Services</a>
+        <a href="#portfolio" class="hover:text-brand-gold transition-colors" data-i18n="navPortfolio">Portfolio</a>
+        <a href="#why-us" class="hover:text-brand-gold transition-colors" data-i18n="navWhy">Why Safwa</a>
+        <a href="#estimator" class="hover:text-brand-gold transition-colors" data-i18n="navEstimator">Estimator</a>
+        <a href="#testimonials" class="hover:text-brand-gold transition-colors" data-i18n="navImpact">Impact</a>
+      </nav>
+
+      <!-- Language Switcher & CTA -->
+      <div class="flex items-center gap-4">
+        <button id="langBtn" type="button" class="flex items-center gap-2 px-3 py-2 rounded-full border border-slate-700 text-slate-200 text-sm font-semibold hover:border-brand-gold hover:text-brand-gold transition-colors">
+          <i data-lucide="languages" class="w-4 h-4"></i>
+          <span id="langLabel">العربية</span>
+        </button>
+        <a href="#contact" class="hidden md:inline-flex px-5 py-2.5 rounded-full bg-gradient-to-r from-brand-gold to-amber-600 text-slate-950 font-semibold text-sm hover:brightness-110 transition-all gold-glow" data-i18n="ctaConsultation">
+          Free Consultation
+        </a>
+        <button id="mobileMenuBtn" class="md:hidden text-slate-300 hover:text-white p-2">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-b border-brand-border bg-brand-dark/95 px-4 pt-2 pb-6 space-y-4">
+      <a href="#services" class="mobile-link block text-slate-300 hover:text-brand-gold text-base py-2" data-i18n="navServices">Services</a>
+      <a href="#portfolio" class="mobile-link block text-slate-300 hover:text-brand-gold text-base py-2" data-i18n="navPortfolio">Portfolio</a>
+      <a href="#why-us" class="mobile-link block text-slate-300 hover:text-brand-gold text-base py-2" data-i18n="navWhy">Why Safwa</a>
+      <a href="#estimator" class="mobile-link block text-slate-300 hover:text-brand-gold text-base py-2" data-i18n="navEstimator">Estimator</a>
+      <a href="#testimonials" class="mobile-link block text-slate-300 hover:text-brand-gold text-base py-2" data-i18n="navImpact">Impact</a>
+      <a href="#contact" class="mobile-link block text-center w-full py-3 rounded-lg bg-brand-gold text-slate-950 font-semibold" data-i18n="ctaConsultation">Book Consultation</a>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden">
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-gold/10 rounded-full blur-[140px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-gold/30 bg-brand-gold/10 text-brand-gold text-xs font-semibold tracking-wider uppercase mb-8">
+        <i data-lucide="sparkles" class="w-4 h-4"></i>
+        <span data-i18n="heroBadge">Digital Growth & Creative Distinction</span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.1] max-w-5xl mx-auto mb-8">
+        <span data-i18n="heroTitle1">Elevate Your Brand with</span> <span class="text-gradient-gold" data-i18n="heroTitleGold">Bespoke Design</span> & Growth Strategies
+      </h1>
+
+      <p class="text-slate-400 text-lg sm:text-xl max-w-3xl mx-auto mb-10 leading-relaxed font-light" data-i18n="heroDesc">
+        At <span class="text-white font-medium">Marketing and Design with safwa</span>, we combine high-converting visual branding, strategic digital campaigns, and targeted copy to scale ambitious businesses and creators online.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-md mx-auto mb-16">
+        <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-brand-gold to-amber-600 text-slate-950 font-bold text-base hover:opacity-95 transition-all gold-glow flex items-center justify-center gap-2">
+          <span data-i18n="heroCta1">Get Free Strategy Call</span>
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </a>
+        <a href="#portfolio" class="w-full sm:w-auto px-8 py-4 rounded-full border border-slate-700 bg-brand-card/50 text-white font-semibold text-base hover:border-brand-gold hover:bg-brand-card transition-all flex items-center justify-center gap-2">
+          <span data-i18n="heroCta2">View Our Work</span>
+          <i data-lucide="eye" class="w-5 h-5 text-slate-400"></i>
+        </a>
+      </div>
+
+      <!-- Live Metric Banner -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 glass-card p-6 rounded-2xl max-w-4xl mx-auto border border-white/5">
+        <div>
+          <p class="text-3xl font-serif font-bold text-brand-gold">150+</p>
+          <p class="text-xs text-slate-400 uppercase tracking-wider mt-1" data-i18n="stat1">Projects Delivered</p>
+        </div>
+        <div>
+          <p class="text-3xl font-serif font-bold text-brand-gold">4.2x</p>
+          <p class="text-xs text-slate-400 uppercase tracking-wider mt-1" data-i18n="stat2">Average ROI</p>
+        </div>
+        <div>
+          <p class="text-3xl font-serif font-bold text-brand-gold">98%</p>
+          <p class="text-xs text-slate-400 uppercase tracking-wider mt-1" data-i18n="stat3">Client Satisfaction</p>
+        </div>
+        <div>
+          <p class="text-3xl font-serif font-bold text-brand-gold">5M+</p>
+          <p class="text-xs text-slate-400 uppercase tracking-wider mt-1" data-i18n="stat4">Impressions Reached</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES SHOWCASE ================= -->
+  <section id="services" class="py-24 bg-brand-dark/50 relative border-t border-brand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-xs uppercase tracking-widest text-brand-gold font-bold mb-3" data-i18n="servicesSubtitle">Our Expertise</h2>
+        <p class="font-serif text-3xl sm:text-4xl font-bold text-white" data-i18n="servicesTitle">Full-Spectrum Marketing & Visual Solutions</p>
+        <p class="text-slate-400 mt-4" data-i18n="servicesDesc">Tailored services designed to captivate your target market and convert attention into tangible revenue.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Service 1 -->
+        <div class="glass-card p-8 rounded-2xl hover:-translate-y-2 transition-all duration-300 border border-slate-800 hover:border-brand-gold/50 group">
+          <div class="w-14 h-14 rounded-xl bg-brand-gold/10 text-brand-gold flex items-center justify-center mb-6 group-hover:bg-brand-gold group-hover:text-slate-950 transition-colors">
+            <i data-lucide="palette" class="w-7 h-7"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3 font-serif" data-i18n="srv1Title">Graphic & Visual Design</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6" data-i18n="srv1Desc">Complete brand identity kits, high-converting social media templates, promotional banners, and custom landing page layouts.</p>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="glass-card p-8 rounded-2xl hover:-translate-y-2 transition-all duration-300 border border-slate-800 hover:border-brand-gold/50 group">
+          <div class="w-14 h-14 rounded-xl bg-brand-gold/10 text-brand-gold flex items-center justify-center mb-6 group-hover:bg-brand-gold group-hover:text-slate-950 transition-colors">
+            <i data-lucide="share-2" class="w-7 h-7"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3 font-serif" data-i18n="srv2Title">Social Media Management</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6" data-i18n="srv2Desc">End-to-end channel growth strategy, posting calendars, community interaction, and continuous engagement optimization.</p>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="glass-card p-8 rounded-2xl hover:-translate-y-2 transition-all duration-300 border border-slate-800 hover:border-brand-gold/50 group">
+          <div class="w-14 h-14 rounded-xl bg-brand-gold/10 text-brand-gold flex items-center justify-center mb-6 group-hover:bg-brand-gold group-hover:text-slate-950 transition-colors">
+            <i data-lucide="pen-tool" class="w-7 h-7"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3 font-serif" data-i18n="srv3Title">Content & Copywriting</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6" data-i18n="srv3Desc">Compelling brand storytelling, persuasive ad copy, and empathetic messaging tailored for startups and stay-at-home creators.</p>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="glass-card p-8 rounded-2xl hover:-translate-y-2 transition-all duration-300 border border-slate-800 hover:border-brand-gold/50 group">
+          <div class="w-14 h-14 rounded-xl bg-brand-gold/10 text-brand-gold flex items-center justify-center mb-6 group-hover:bg-brand-gold group-hover:text-slate-950 transition-colors">
+            <i data-lucide="target" class="w-7 h-7"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3 font-serif" data-i18n="srv4Title">Ad Campaign Execution</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6" data-i18n="srv4Desc">Strategic paid advertising campaigns across Meta and digital channels optimized for maximum return and client acquisition.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECT ESTIMATOR (حاسبة تقدير الأسعار التفاعلية) ================= -->
+  <section id="estimator" class="py-24 bg-brand-dark relative border-t border-brand-border">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-xs uppercase tracking-widest text-brand-gold font-bold mb-3" data-i18n="estSubtitle">Interactive Calculator</h2>
+        <p class="font-serif text-3xl sm:text-4xl font-bold text-white" data-i18n="estTitle">Estimate Your Project Investment</p>
+        <p class="text-slate-400 mt-2" data-i18n="estDesc">Select your required services to get an instant tailored package estimate.</p>
+      </div>
+
+      <div class="glass-card p-8 sm:p-10 rounded-3xl border border-white/10">
+        <div class="space-y-6">
+          <label class="flex items-center justify-between p-4 rounded-xl bg-brand-dark/60 border border-slate-800 hover:border-brand-gold/40 cursor-pointer transition-all">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" data-price="120" class="est-checkbox w-5 h-5 accent-brand-gold rounded">
+              <span class="font-medium text-white" data-i18n="chk1">Social Media Page Management & Strategy</span>
+            </div>
+            <span class="text-brand-gold font-bold">$120 / mo</span>
+          </label>
+
+          <label class="flex items-center justify-between p-4 rounded-xl bg-brand-dark/60 border border-slate-800 hover:border-brand-gold/40 cursor-pointer transition-all">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" data-price="95" class="est-checkbox w-5 h-5 accent-brand-gold rounded">
+              <span class="font-medium text-white" data-i18n="chk2">Custom Landing Page Layout & Design</span>
+            </div>
+            <span class="text-brand-gold font-bold">$95</span>
+          </label>
+
+          <label class="flex items-center justify-between p-4 rounded-xl bg-brand-dark/60 border border-slate-800 hover:border-brand-gold/40 cursor-pointer transition-all">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" data-price="150" class="est-checkbox w-5 h-5 accent-brand-gold rounded">
+              <span class="font-medium text-white" data-i18n="chk3">Advertisement Campaign Execution & Setup</span>
+            </div>
+            <span class="text-brand-gold font-bold">$150</span>
+          </label>
+
+          <label class="flex items-center justify-between p-4 rounded-xl bg-brand-dark/60 border border-slate-800 hover:border-brand-gold/40 cursor-pointer transition-all">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" data-price="80" class="est-checkbox w-5 h-5 accent-brand-gold rounded">
+              <span class="font-medium text-white" data-i18n="chk4">Visual Branding Kit & Social Templates</span>
+            </div>
+            <span class="text-brand-gold font-bold">$80</span>
+          </label>
+        </div>
+
+        <div class="mt-8 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div>
+            <p class="text-xs text-slate-400 uppercase tracking-wider" data-i18n="estTotalLabel">Estimated Investment</p>
+            <p class="text-3xl sm:text-4xl font-serif font-bold text-brand-gold mt-1" id="totalPrice">$0</p>
+          </div>
+          <a href="#contact" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-brand-gold to-amber-600 text-slate-950 font-bold hover:brightness-110 transition-all text-center" data-i18n="estCta">
+            Request This Package
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS / IMPACT ================= -->
+  <section id="testimonials" class="py-24 bg-brand-dark/50 relative border-t border-brand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-xs uppercase tracking-widest text-brand-gold font-bold mb-3" data-i18n="testiSubtitle">Client Success</h2>
+        <p class="font-serif text-3xl sm:text-4xl font-bold text-white" data-i18n="testiTitle">Trusted by Startups & Creators</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="glass-card p-8 rounded-2xl border border-slate-800">
+          <div class="flex gap-1 text-brand-gold mb-4">★★★★★</div>
+          <p class="text-slate-300 text-sm leading-relaxed mb-6" data-i18n="t1Text">"Safwa transformed our brand presence completely. The social media management and ad strategy boosted our customer inquiries within weeks!"</p>
+          <div>
+            <p class="font-bold text-white">Amira K.</p>
+            <p class="text-xs text-slate-400" data-i18n="t1Role">Home-based Project Founder</p>
+          </div>
+        </div>
+
+        <div class="glass-card p-8 rounded-2xl border border-slate-800">
+          <div class="flex gap-1 text-brand-gold mb-4">★★★★★</div>
+          <p class="text-slate-300 text-sm leading-relaxed mb-6" data-i18n="t2Text">"Incredible attention to detail and professional visual designs. The custom landing page layout exceeded all our expectations."</p>
+          <div>
+            <p class="font-bold text-white">Karim M.</p>
+            <p class="text-xs text-slate-400" data-i18n="t2Role">Startup Business Owner</p>
+          </div>
+        </div>
+
+        <div class="glass-card p-8 rounded-2xl border border-slate-800">
+          <div class="flex gap-1 text-brand-gold mb-4">★★★★★</div>
+          <p class="text-slate-300 text-sm leading-relaxed mb-6" data-i18n="t3Text">"Empathetic, professional, and results-driven. Working with Safwa gave my brand the exact boost it needed to stand out."</p>
+          <div>
+            <p class="font-bold text-white">Fatima Z.</p>
+            <p class="text-xs text-slate-400" data-i18n="t3Role">Digital Creator</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT & CONSULTATION SECTION ================= -->
+  <section id="contact" class="py-24 bg-brand-dark relative border-t border-brand-border">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-xs uppercase tracking-widest text-brand-gold font-bold mb-3" data-i18n="contactSubtitle">Get In Touch</h2>
+        <p class="font-serif text-3xl sm:text-4xl font-bold text-white" data-i18n="contactTitle">Let's Build Your Success Story</p>
+        <p class="text-slate
